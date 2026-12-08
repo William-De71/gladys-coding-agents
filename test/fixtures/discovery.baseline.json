@@ -1,0 +1,400 @@
+{
+  "devices": {
+    "claude:default": {
+      "external_id": "ext:test-integration:agent:claude-default",
+      "should_poll": false,
+      "params": ["AGENT", "MACHINE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:agent:claude-default:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:claude-default:working",
+          "category": "unknown",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:claude-default:waiting",
+          "category": "unknown",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:claude-default:sessions",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:claude-default:last_turn_duration",
+          "category": "duration",
+          "type": "integer",
+          "unit": "seconds",
+          "min": 0,
+          "max": 604800,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:claude-default:turns_today",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:claude-default:working_time_today",
+          "category": "duration",
+          "type": "integer",
+          "unit": "minutes",
+          "min": 0,
+          "max": 1440,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "codex:laptop": {
+      "external_id": "ext:test-integration:agent:codex-laptop",
+      "should_poll": false,
+      "params": ["AGENT", "MACHINE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:agent:codex-laptop:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:codex-laptop:working",
+          "category": "unknown",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:codex-laptop:waiting",
+          "category": "unknown",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:codex-laptop:sessions",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:codex-laptop:last_turn_duration",
+          "category": "duration",
+          "type": "integer",
+          "unit": "seconds",
+          "min": 0,
+          "max": 604800,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:codex-laptop:turns_today",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 100000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:agent:codex-laptop:working_time_today",
+          "category": "duration",
+          "type": "integer",
+          "unit": "minutes",
+          "min": 0,
+          "max": 1440,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "token",
+        "type": "secret"
+      },
+      {
+        "key": "claude_section",
+        "type": "section"
+      },
+      {
+        "key": "other_section",
+        "type": "section"
+      },
+      {
+        "key": "away_section",
+        "type": "section"
+      },
+      {
+        "key": "options",
+        "type": "section"
+      },
+      {
+        "key": "show_projects",
+        "type": "boolean"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "agents",
+        "settings": []
+      },
+      {
+        "key": "today",
+        "settings": ["device"]
+      }
+    ],
+    "widget_actions": ["clear_sessions"],
+    "scene_triggers": [
+      {
+        "key": "needs_attention",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "agent",
+            "options": ["claude", "codex", "gemini", "generic"]
+          },
+          {
+            "key": "reason",
+            "options": ["permission", "input"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "agent",
+            "type": "string"
+          },
+          {
+            "key": "agent_name",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "project",
+            "type": "string"
+          },
+          {
+            "key": "reason",
+            "type": "string"
+          },
+          {
+            "key": "tool",
+            "type": "string"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "turn_finished",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "agent",
+            "options": ["claude", "codex", "gemini", "generic"]
+          },
+          {
+            "key": "outcome",
+            "options": ["done", "failed", "interrupted"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "agent",
+            "type": "string"
+          },
+          {
+            "key": "agent_name",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "project",
+            "type": "string"
+          },
+          {
+            "key": "outcome",
+            "type": "string"
+          },
+          {
+            "key": "duration_seconds",
+            "type": "number"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "session_started",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "agent",
+            "options": ["claude", "codex", "gemini", "generic"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "agent",
+            "type": "string"
+          },
+          {
+            "key": "agent_name",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "project",
+            "type": "string"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "session_ended",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "agent",
+            "options": ["claude", "codex", "gemini", "generic"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "agent",
+            "type": "string"
+          },
+          {
+            "key": "agent_name",
+            "type": "string"
+          },
+          {
+            "key": "machine",
+            "type": "string"
+          },
+          {
+            "key": "project",
+            "type": "string"
+          },
+          {
+            "key": "duration_seconds",
+            "type": "number"
+          },
+          {
+            "key": "summary",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": []
+  }
+}

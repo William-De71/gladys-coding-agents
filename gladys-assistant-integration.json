@@ -1,0 +1,1055 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "AI Coding Agents",
+  "description": {
+    "en": "Claude Code, Codex and Gemini CLI in Gladys: know when your AI agent needs you or is done.",
+    "fr": "Claude Code, Codex et Gemini CLI dans Gladys : sachez quand votre agent IA vous attend ou a fini.",
+    "de": "Claude Code, Codex und Gemini CLI in Gladys: wissen, wann Ihr KI-Agent Sie braucht oder fertig ist.",
+    "es": "Claude Code, Codex y Gemini CLI en Gladys: sepa cuándo su agente de IA le necesita o ha terminado."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-coding-agents:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["assistants", "notifications"],
+  "keywords": [
+    "Claude Code",
+    "Codex",
+    "Gemini CLI",
+    "Anthropic",
+    "OpenAI",
+    "hooks",
+    "developer",
+    "AI agent",
+    "LLM",
+    "terminal"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-coding-agents/main/cover.jpg",
+  "transports": ["local"],
+  "containers": [
+    {
+      "name": "receiver",
+      "docker_image": "ghcr.io/william-de71/gladys-coding-agents:0.1.0",
+      "start": "auto",
+      "command": ["node", "src/receiver-main.js"],
+      "memory_mb": 64,
+      "cpu": 0.25,
+      "ports": [
+        {
+          "container_port": 8790,
+          "protocol": "tcp",
+          "name": "hooks",
+          "browsable": false,
+          "label": {
+            "en": "Hooks of the coding agents (HTTP)",
+            "fr": "Hooks des agents de code (HTTP)",
+            "de": "Hooks der Coding-Agenten (HTTP)",
+            "es": "Hooks de los agentes de código (HTTP)"
+          }
+        }
+      ]
+    }
+  ],
+  "webhooks": [
+    {
+      "key": "hook",
+      "mode": "fire_and_forget",
+      "label": {
+        "en": "Hooks of the coding agents, from anywhere",
+        "fr": "Hooks des agents de code, de partout",
+        "de": "Hooks der Coding-Agenten, von überall",
+        "es": "Hooks de los agentes de código, desde cualquier lugar"
+      }
+    }
+  ],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "How it works",
+        "fr": "Comment ça marche",
+        "de": "So funktioniert es",
+        "es": "Cómo funciona"
+      },
+      "description": {
+        "en": "Your coding agents call a hook at each step (task started, permission asked, task finished). Point those hooks at Gladys: http://{{gladys_host}}:{{port:hooks}}/<agent>/<token>?machine=<computer>, where <agent> is claude, codex, gemini or generic. Each agent and computer becomes a device on the Discovery screen. Only the event, the session and the project folder name are kept: never your prompts, messages or code.",
+        "fr": "Vos agents de code appellent un hook à chaque étape (tâche lancée, accord demandé, tâche terminée). Dirigez ces hooks vers Gladys : http://{{gladys_host}}:{{port:hooks}}/<agent>/<jeton>?machine=<ordinateur>, où <agent> vaut claude, codex, gemini ou generic. Chaque agent et chaque ordinateur devient un appareil de l’écran Découverte. Seuls l’événement, la session et le nom du dossier du projet sont gardés : jamais vos prompts, messages ou code.",
+        "de": "Ihre Coding-Agenten rufen bei jedem Schritt einen Hook auf (Aufgabe gestartet, Freigabe angefragt, Aufgabe beendet). Richten Sie diese Hooks auf Gladys: http://{{gladys_host}}:{{port:hooks}}/<agent>/<token>?machine=<computer>, wobei <agent> claude, codex, gemini oder generic ist. Jeder Agent und jeder Computer wird ein Gerät im Bildschirm Erkennung. Nur das Ereignis, die Sitzung und der Name des Projektordners werden behalten: nie Ihre Prompts, Nachrichten oder Ihr Code.",
+        "es": "Sus agentes de código llaman a un hook en cada paso (tarea iniciada, permiso pedido, tarea terminada). Dirija esos hooks a Gladys: http://{{gladys_host}}:{{port:hooks}}/<agente>/<token>?machine=<ordenador>, donde <agente> es claude, codex, gemini o generic. Cada agente y cada ordenador se convierte en un dispositivo de la pantalla Descubrimiento. Solo se guardan el evento, la sesión y el nombre de la carpeta del proyecto: nunca sus prompts, mensajes ni código."
+      }
+    },
+    {
+      "key": "token",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "Token",
+        "fr": "Jeton",
+        "de": "Token",
+        "es": "Token"
+      },
+      "description": {
+        "en": "A secret of your choice, at least 16 characters, that you put in the hook URLs.",
+        "fr": "Un secret de votre choix, d’au moins 16 caractères, à mettre dans les URL des hooks.",
+        "de": "Ein Geheimnis Ihrer Wahl mit mindestens 16 Zeichen, das Sie in die Hook-URLs setzen.",
+        "es": "Un secreto de su elección, de al menos 16 caracteres, que pone en las URL de los hooks."
+      }
+    },
+    {
+      "key": "claude_section",
+      "type": "section",
+      "label": {
+        "en": "Claude Code",
+        "fr": "Claude Code",
+        "de": "Claude Code",
+        "es": "Claude Code"
+      },
+      "description": {
+        "en": "In ~/.claude/settings.json, add hooks of type \"http\" with the URL http://{{gladys_host}}:{{port:hooks}}/claude/<token>?machine=<computer> for SessionStart, UserPromptSubmit, PermissionRequest, Notification, PostToolUse, Stop and SessionEnd. The documentation gives the block to copy.",
+        "fr": "Dans ~/.claude/settings.json, ajoutez des hooks de type \"http\" avec l’URL http://{{gladys_host}}:{{port:hooks}}/claude/<jeton>?machine=<ordinateur> pour SessionStart, UserPromptSubmit, PermissionRequest, Notification, PostToolUse, Stop et SessionEnd. La documentation donne le bloc à copier.",
+        "de": "Fügen Sie in ~/.claude/settings.json Hooks vom Typ \"http\" mit der URL http://{{gladys_host}}:{{port:hooks}}/claude/<token>?machine=<computer> für SessionStart, UserPromptSubmit, PermissionRequest, Notification, PostToolUse, Stop und SessionEnd hinzu. Die Dokumentation enthält den Block zum Kopieren.",
+        "es": "En ~/.claude/settings.json, añada hooks de tipo \"http\" con la URL http://{{gladys_host}}:{{port:hooks}}/claude/<token>?machine=<ordenador> para SessionStart, UserPromptSubmit, PermissionRequest, Notification, PostToolUse, Stop y SessionEnd. La documentación da el bloque que copiar."
+      }
+    },
+    {
+      "key": "other_section",
+      "type": "section",
+      "label": {
+        "en": "Codex CLI, Gemini CLI and other tools",
+        "fr": "Codex CLI, Gemini CLI et autres outils",
+        "de": "Codex CLI, Gemini CLI und andere Werkzeuge",
+        "es": "Codex CLI, Gemini CLI y otras herramientas"
+      },
+      "description": {
+        "en": "Their hooks run a command: curl -s -m 5 -H 'Content-Type: application/json' --data-binary @- http://{{gladys_host}}:{{port:hooks}}/codex/<token> (or /gemini/). Any other tool can send {\"event\": \"working\"}, \"waiting\", \"done\"… to /generic/<token>. See the documentation.",
+        "fr": "Leurs hooks lancent une commande : curl -s -m 5 -H 'Content-Type: application/json' --data-binary @- http://{{gladys_host}}:{{port:hooks}}/codex/<jeton> (ou /gemini/). Tout autre outil peut envoyer {\"event\": \"working\"}, \"waiting\", \"done\"… à /generic/<jeton>. Voir la documentation.",
+        "de": "Ihre Hooks führen einen Befehl aus: curl -s -m 5 -H 'Content-Type: application/json' --data-binary @- http://{{gladys_host}}:{{port:hooks}}/codex/<token> (oder /gemini/). Jedes andere Werkzeug kann {\"event\": \"working\"}, \"waiting\", \"done\"… an /generic/<token> senden. Siehe Dokumentation.",
+        "es": "Sus hooks ejecutan un comando: curl -s -m 5 -H 'Content-Type: application/json' --data-binary @- http://{{gladys_host}}:{{port:hooks}}/codex/<token> (o /gemini/). Cualquier otra herramienta puede enviar {\"event\": \"working\"}, \"waiting\", \"done\"… a /generic/<token>. Vea la documentación."
+      }
+    },
+    {
+      "key": "away_section",
+      "type": "section",
+      "label": {
+        "en": "Away from home",
+        "fr": "Hors de la maison",
+        "de": "Unterwegs",
+        "es": "Fuera de casa"
+      },
+      "description": {
+        "en": "The address above only works on the network of the house. From elsewhere, use the Gladys Plus webhook URL shown at the bottom of this screen, followed by ?agent=claude&machine=<computer> (no token: the URL is the secret), or a VPN.",
+        "fr": "L’adresse ci-dessus ne marche que sur le réseau de la maison. D’ailleurs, utilisez l’URL du webhook Gladys Plus affichée en bas de cet écran, suivie de ?agent=claude&machine=<ordinateur> (sans jeton : l’URL est le secret), ou un VPN.",
+        "de": "Die Adresse oben funktioniert nur im Netz des Hauses. Von anderswo nutzen Sie die URL des Gladys-Plus-Webhooks unten auf diesem Bildschirm, gefolgt von ?agent=claude&machine=<computer> (ohne Token: die URL ist das Geheimnis), oder ein VPN.",
+        "es": "La dirección de arriba solo funciona en la red de la casa. Desde otro lugar, use la URL del webhook de Gladys Plus que aparece al final de esta pantalla, seguida de ?agent=claude&machine=<ordenador> (sin token: la URL es el secreto), o una VPN."
+      }
+    },
+    {
+      "key": "options",
+      "type": "section",
+      "label": {
+        "en": "Options",
+        "fr": "Options",
+        "de": "Optionen",
+        "es": "Opciones"
+      }
+    },
+    {
+      "key": "show_projects",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Show project names",
+        "fr": "Afficher les noms de projet",
+        "de": "Projektnamen anzeigen",
+        "es": "Mostrar los nombres de proyecto"
+      },
+      "description": {
+        "en": "The name of the folder the agent works in, in the states, widgets and scenes. Off: Gladys never shows it.",
+        "fr": "Le nom du dossier où travaille l’agent, dans les états, widgets et scènes. Désactivé : Gladys ne l’affiche jamais.",
+        "de": "Der Name des Ordners, in dem der Agent arbeitet, in Zuständen, Widgets und Szenen. Aus: Gladys zeigt ihn nie.",
+        "es": "El nombre de la carpeta donde trabaja el agente, en estados, widgets y escenas. Desactivado: Gladys nunca lo muestra."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names and the texts given to scenes. Automatic: the language of the last widget shown.",
+        "fr": "Noms des fonctionnalités et textes transmis aux scènes. Automatique : la langue du dernier widget affiché.",
+        "de": "Namen der Funktionen und an Szenen übergebene Texte. Automatisch: die Sprache des zuletzt angezeigten Widgets.",
+        "es": "Nombres de las funciones y textos pasados a las escenas. Automático: el idioma del último widget mostrado."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 20,
+      "label": {
+        "en": "Test the receiver",
+        "fr": "Tester le récepteur",
+        "de": "Empfänger testen",
+        "es": "Probar el receptor"
+      },
+      "description": {
+        "en": "Shows the state of the hook receiver, its port and the agents seen.",
+        "fr": "Affiche l’état du récepteur des hooks, son port et les agents vus.",
+        "de": "Zeigt den Zustand des Hook-Empfängers, seinen Port und die gesehenen Agenten.",
+        "es": "Muestra el estado del receptor de hooks, su puerto y los agentes vistos."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "agents",
+      "icon": "terminal",
+      "label": {
+        "en": "Coding agents",
+        "fr": "Agents de code",
+        "de": "Coding-Agenten",
+        "es": "Agentes de código"
+      },
+      "description": {
+        "en": "Which agent works, which one waits for you and for how long; clear the sessions left open.",
+        "fr": "Quel agent travaille, lequel vous attend et depuis quand ; vider les sessions restées ouvertes.",
+        "de": "Welcher Agent arbeitet, welcher auf Sie wartet und seit wann; offene Sitzungen leeren.",
+        "es": "Qué agente trabaja, cuál le espera y desde cuándo; vaciar las sesiones abiertas."
+      },
+      "action_timeout_seconds": 10
+    },
+    {
+      "key": "today",
+      "icon": "bar-chart-2",
+      "label": {
+        "en": "Agents today",
+        "fr": "Agents aujourd’hui",
+        "de": "Agenten heute",
+        "es": "Agentes hoy"
+      },
+      "description": {
+        "en": "Tasks, working time and waits of the day, with the working minutes per hour.",
+        "fr": "Tâches, temps de travail et attentes du jour, avec les minutes de travail par heure.",
+        "de": "Aufgaben, Arbeitszeit und Wartezeiten des Tages, mit den Arbeitsminuten pro Stunde.",
+        "es": "Tareas, tiempo de trabajo y esperas del día, con los minutos de trabajo por hora."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Agent",
+            "fr": "Agent",
+            "de": "Agent",
+            "es": "Agente"
+          },
+          "description": {
+            "en": "Empty: every agent.",
+            "fr": "Vide : tous les agents.",
+            "de": "Leer: alle Agenten.",
+            "es": "Vacío: todos los agentes."
+          }
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "needs_attention",
+      "label": {
+        "en": "Coding agent: needs you",
+        "fr": "Agent de code : vous attend",
+        "de": "Coding-Agent: braucht Sie",
+        "es": "Agente de código: le necesita"
+      },
+      "description": {
+        "en": "An agent asks for your permission (a tool to run) or waits for your answer.",
+        "fr": "Un agent demande votre accord (un outil à lancer) ou attend votre réponse.",
+        "de": "Ein Agent bittet um Ihre Freigabe (ein Werkzeug) oder wartet auf Ihre Antwort.",
+        "es": "Un agente pide su permiso (una herramienta que ejecutar) o espera su respuesta."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any agent and computer.",
+            "fr": "Laissez vide pour tout agent et tout ordinateur.",
+            "de": "Leer lassen für jeden Agenten und Computer.",
+            "es": "Déjelo vacío para cualquier agente y ordenador."
+          }
+        },
+        {
+          "key": "agent",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Agent",
+            "fr": "Agent",
+            "de": "Agent",
+            "es": "Agente"
+          },
+          "description": {
+            "en": "Leave empty for any agent.",
+            "fr": "Laissez vide pour tout agent.",
+            "de": "Leer lassen für jeden Agenten.",
+            "es": "Déjelo vacío para cualquier agente."
+          },
+          "options": [
+            {
+              "value": "claude",
+              "label": {
+                "en": "Claude Code",
+                "fr": "Claude Code",
+                "de": "Claude Code",
+                "es": "Claude Code"
+              }
+            },
+            {
+              "value": "codex",
+              "label": {
+                "en": "Codex CLI",
+                "fr": "Codex CLI",
+                "de": "Codex CLI",
+                "es": "Codex CLI"
+              }
+            },
+            {
+              "value": "gemini",
+              "label": {
+                "en": "Gemini CLI",
+                "fr": "Gemini CLI",
+                "de": "Gemini CLI",
+                "es": "Gemini CLI"
+              }
+            },
+            {
+              "value": "generic",
+              "label": {
+                "en": "Other tool",
+                "fr": "Autre outil",
+                "de": "Anderes Werkzeug",
+                "es": "Otra herramienta"
+              }
+            }
+          ]
+        },
+        {
+          "key": "reason",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Reason",
+            "fr": "Motif",
+            "de": "Grund",
+            "es": "Motivo"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "permission",
+              "label": {
+                "en": "Permission",
+                "fr": "Accord",
+                "de": "Freigabe",
+                "es": "Permiso"
+              }
+            },
+            {
+              "value": "input",
+              "label": {
+                "en": "Answer",
+                "fr": "Réponse",
+                "de": "Antwort",
+                "es": "Respuesta"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "agent",
+          "type": "string",
+          "label": {
+            "en": "Agent (claude, codex, gemini, generic)",
+            "fr": "Agent (claude, codex, gemini, generic)",
+            "de": "Agent (claude, codex, gemini, generic)",
+            "es": "Agente (claude, codex, gemini, generic)"
+          }
+        },
+        {
+          "key": "agent_name",
+          "type": "string",
+          "label": {
+            "en": "Agent name",
+            "fr": "Nom de l’agent",
+            "de": "Name des Agenten",
+            "es": "Nombre del agente"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Computer",
+            "fr": "Ordinateur",
+            "de": "Computer",
+            "es": "Ordenador"
+          }
+        },
+        {
+          "key": "project",
+          "type": "string",
+          "label": {
+            "en": "Project",
+            "fr": "Projet",
+            "de": "Projekt",
+            "es": "Proyecto"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "string",
+          "label": {
+            "en": "Reason (permission, input)",
+            "fr": "Motif (permission, input)",
+            "de": "Grund (permission, input)",
+            "es": "Motivo (permission, input)"
+          }
+        },
+        {
+          "key": "tool",
+          "type": "string",
+          "label": {
+            "en": "Tool",
+            "fr": "Outil",
+            "de": "Werkzeug",
+            "es": "Herramienta"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "turn_finished",
+      "label": {
+        "en": "Coding agent: task finished",
+        "fr": "Agent de code : tâche terminée",
+        "de": "Coding-Agent: Aufgabe beendet",
+        "es": "Agente de código: tarea terminada"
+      },
+      "description": {
+        "en": "An agent finished its work, stopped on an error or was interrupted.",
+        "fr": "Un agent a fini son travail, s’est arrêté sur une erreur ou a été interrompu.",
+        "de": "Ein Agent hat seine Arbeit beendet, ist an einem Fehler gestoppt oder wurde unterbrochen.",
+        "es": "Un agente terminó su trabajo, se detuvo por un error o fue interrumpido."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any agent and computer.",
+            "fr": "Laissez vide pour tout agent et tout ordinateur.",
+            "de": "Leer lassen für jeden Agenten und Computer.",
+            "es": "Déjelo vacío para cualquier agente y ordenador."
+          }
+        },
+        {
+          "key": "agent",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Agent",
+            "fr": "Agent",
+            "de": "Agent",
+            "es": "Agente"
+          },
+          "description": {
+            "en": "Leave empty for any agent.",
+            "fr": "Laissez vide pour tout agent.",
+            "de": "Leer lassen für jeden Agenten.",
+            "es": "Déjelo vacío para cualquier agente."
+          },
+          "options": [
+            {
+              "value": "claude",
+              "label": {
+                "en": "Claude Code",
+                "fr": "Claude Code",
+                "de": "Claude Code",
+                "es": "Claude Code"
+              }
+            },
+            {
+              "value": "codex",
+              "label": {
+                "en": "Codex CLI",
+                "fr": "Codex CLI",
+                "de": "Codex CLI",
+                "es": "Codex CLI"
+              }
+            },
+            {
+              "value": "gemini",
+              "label": {
+                "en": "Gemini CLI",
+                "fr": "Gemini CLI",
+                "de": "Gemini CLI",
+                "es": "Gemini CLI"
+              }
+            },
+            {
+              "value": "generic",
+              "label": {
+                "en": "Other tool",
+                "fr": "Autre outil",
+                "de": "Anderes Werkzeug",
+                "es": "Otra herramienta"
+              }
+            }
+          ]
+        },
+        {
+          "key": "outcome",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Outcome",
+            "fr": "Issue",
+            "de": "Ergebnis",
+            "es": "Resultado"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour toute issue.",
+            "de": "Leer lassen für jedes.",
+            "es": "Déjelo vacío para cualquiera."
+          },
+          "options": [
+            {
+              "value": "done",
+              "label": {
+                "en": "Done",
+                "fr": "Terminée",
+                "de": "Fertig",
+                "es": "Terminada"
+              }
+            },
+            {
+              "value": "failed",
+              "label": {
+                "en": "Error",
+                "fr": "Erreur",
+                "de": "Fehler",
+                "es": "Error"
+              }
+            },
+            {
+              "value": "interrupted",
+              "label": {
+                "en": "Interrupted",
+                "fr": "Interrompue",
+                "de": "Unterbrochen",
+                "es": "Interrumpida"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "agent",
+          "type": "string",
+          "label": {
+            "en": "Agent (claude, codex, gemini, generic)",
+            "fr": "Agent (claude, codex, gemini, generic)",
+            "de": "Agent (claude, codex, gemini, generic)",
+            "es": "Agente (claude, codex, gemini, generic)"
+          }
+        },
+        {
+          "key": "agent_name",
+          "type": "string",
+          "label": {
+            "en": "Agent name",
+            "fr": "Nom de l’agent",
+            "de": "Name des Agenten",
+            "es": "Nombre del agente"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Computer",
+            "fr": "Ordinateur",
+            "de": "Computer",
+            "es": "Ordenador"
+          }
+        },
+        {
+          "key": "project",
+          "type": "string",
+          "label": {
+            "en": "Project",
+            "fr": "Projet",
+            "de": "Projekt",
+            "es": "Proyecto"
+          }
+        },
+        {
+          "key": "outcome",
+          "type": "string",
+          "label": {
+            "en": "Outcome (done, failed, interrupted)",
+            "fr": "Issue (done, failed, interrupted)",
+            "de": "Ergebnis (done, failed, interrupted)",
+            "es": "Resultado (done, failed, interrupted)"
+          }
+        },
+        {
+          "key": "duration_seconds",
+          "type": "number",
+          "label": {
+            "en": "Duration (seconds)",
+            "fr": "Durée (secondes)",
+            "de": "Dauer (Sekunden)",
+            "es": "Duración (segundos)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "session_started",
+      "label": {
+        "en": "Coding agent: session started",
+        "fr": "Agent de code : session ouverte",
+        "de": "Coding-Agent: Sitzung gestartet",
+        "es": "Agente de código: sesión iniciada"
+      },
+      "description": {
+        "en": "A new session of an agent begins.",
+        "fr": "Une nouvelle session d’un agent commence.",
+        "de": "Eine neue Sitzung eines Agenten beginnt.",
+        "es": "Empieza una nueva sesión de un agente."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any agent and computer.",
+            "fr": "Laissez vide pour tout agent et tout ordinateur.",
+            "de": "Leer lassen für jeden Agenten und Computer.",
+            "es": "Déjelo vacío para cualquier agente y ordenador."
+          }
+        },
+        {
+          "key": "agent",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Agent",
+            "fr": "Agent",
+            "de": "Agent",
+            "es": "Agente"
+          },
+          "description": {
+            "en": "Leave empty for any agent.",
+            "fr": "Laissez vide pour tout agent.",
+            "de": "Leer lassen für jeden Agenten.",
+            "es": "Déjelo vacío para cualquier agente."
+          },
+          "options": [
+            {
+              "value": "claude",
+              "label": {
+                "en": "Claude Code",
+                "fr": "Claude Code",
+                "de": "Claude Code",
+                "es": "Claude Code"
+              }
+            },
+            {
+              "value": "codex",
+              "label": {
+                "en": "Codex CLI",
+                "fr": "Codex CLI",
+                "de": "Codex CLI",
+                "es": "Codex CLI"
+              }
+            },
+            {
+              "value": "gemini",
+              "label": {
+                "en": "Gemini CLI",
+                "fr": "Gemini CLI",
+                "de": "Gemini CLI",
+                "es": "Gemini CLI"
+              }
+            },
+            {
+              "value": "generic",
+              "label": {
+                "en": "Other tool",
+                "fr": "Autre outil",
+                "de": "Anderes Werkzeug",
+                "es": "Otra herramienta"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "agent",
+          "type": "string",
+          "label": {
+            "en": "Agent (claude, codex, gemini, generic)",
+            "fr": "Agent (claude, codex, gemini, generic)",
+            "de": "Agent (claude, codex, gemini, generic)",
+            "es": "Agente (claude, codex, gemini, generic)"
+          }
+        },
+        {
+          "key": "agent_name",
+          "type": "string",
+          "label": {
+            "en": "Agent name",
+            "fr": "Nom de l’agent",
+            "de": "Name des Agenten",
+            "es": "Nombre del agente"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Computer",
+            "fr": "Ordinateur",
+            "de": "Computer",
+            "es": "Ordenador"
+          }
+        },
+        {
+          "key": "project",
+          "type": "string",
+          "label": {
+            "en": "Project",
+            "fr": "Projet",
+            "de": "Projekt",
+            "es": "Proyecto"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    },
+    {
+      "key": "session_ended",
+      "label": {
+        "en": "Coding agent: session ended",
+        "fr": "Agent de code : session fermée",
+        "de": "Coding-Agent: Sitzung beendet",
+        "es": "Agente de código: sesión cerrada"
+      },
+      "description": {
+        "en": "A session of an agent ends (the agent was closed).",
+        "fr": "Une session d’un agent se termine (l’agent a été fermé).",
+        "de": "Eine Sitzung eines Agenten endet (der Agent wurde geschlossen).",
+        "es": "Termina una sesión de un agente (el agente se cerró)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any agent and computer.",
+            "fr": "Laissez vide pour tout agent et tout ordinateur.",
+            "de": "Leer lassen für jeden Agenten und Computer.",
+            "es": "Déjelo vacío para cualquier agente y ordenador."
+          }
+        },
+        {
+          "key": "agent",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Agent",
+            "fr": "Agent",
+            "de": "Agent",
+            "es": "Agente"
+          },
+          "description": {
+            "en": "Leave empty for any agent.",
+            "fr": "Laissez vide pour tout agent.",
+            "de": "Leer lassen für jeden Agenten.",
+            "es": "Déjelo vacío para cualquier agente."
+          },
+          "options": [
+            {
+              "value": "claude",
+              "label": {
+                "en": "Claude Code",
+                "fr": "Claude Code",
+                "de": "Claude Code",
+                "es": "Claude Code"
+              }
+            },
+            {
+              "value": "codex",
+              "label": {
+                "en": "Codex CLI",
+                "fr": "Codex CLI",
+                "de": "Codex CLI",
+                "es": "Codex CLI"
+              }
+            },
+            {
+              "value": "gemini",
+              "label": {
+                "en": "Gemini CLI",
+                "fr": "Gemini CLI",
+                "de": "Gemini CLI",
+                "es": "Gemini CLI"
+              }
+            },
+            {
+              "value": "generic",
+              "label": {
+                "en": "Other tool",
+                "fr": "Autre outil",
+                "de": "Anderes Werkzeug",
+                "es": "Otra herramienta"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "agent",
+          "type": "string",
+          "label": {
+            "en": "Agent (claude, codex, gemini, generic)",
+            "fr": "Agent (claude, codex, gemini, generic)",
+            "de": "Agent (claude, codex, gemini, generic)",
+            "es": "Agente (claude, codex, gemini, generic)"
+          }
+        },
+        {
+          "key": "agent_name",
+          "type": "string",
+          "label": {
+            "en": "Agent name",
+            "fr": "Nom de l’agent",
+            "de": "Name des Agenten",
+            "es": "Nombre del agente"
+          }
+        },
+        {
+          "key": "machine",
+          "type": "string",
+          "label": {
+            "en": "Computer",
+            "fr": "Ordinateur",
+            "de": "Computer",
+            "es": "Ordenador"
+          }
+        },
+        {
+          "key": "project",
+          "type": "string",
+          "label": {
+            "en": "Project",
+            "fr": "Projet",
+            "de": "Projekt",
+            "es": "Proyecto"
+          }
+        },
+        {
+          "key": "duration_seconds",
+          "type": "number",
+          "label": {
+            "en": "Duration (seconds)",
+            "fr": "Durée (secondes)",
+            "de": "Dauer (Sekunden)",
+            "es": "Duración (segundos)"
+          }
+        },
+        {
+          "key": "summary",
+          "type": "string",
+          "label": {
+            "en": "Summary",
+            "fr": "Résumé",
+            "de": "Zusammenfassung",
+            "es": "Resumen"
+          }
+        }
+      ]
+    }
+  ]
+}

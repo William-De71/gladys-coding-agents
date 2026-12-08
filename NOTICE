@@ -1,0 +1,29 @@
+Gladys AI Coding Agents integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It receives the hook events of AI coding agents (Claude Code, Codex CLI,
+Gemini CLI, or any tool using its generic format) on the user's own network,
+or through the Gladys Plus webhook relay. Claude Code is a trademark of
+Anthropic, Codex of OpenAI, Gemini of Google; this integration is not
+affiliated with nor endorsed by any of them.
+
+Protocol knowledge
+------------------
+The hook events and their payloads come from the official documentation of
+each tool: the Claude Code hooks reference (code.claude.com/docs/en/hooks),
+the Codex hooks and configuration pages (developers.openai.com/codex), the
+Gemini CLI hooks pages (geminicli.com/docs/hooks).
+
+Adapted code
+------------
+The architecture of a receiver sub-container running the integration's own
+image, linked to the main container over the private network of the
+integration, and the release step that moves that sub-container to the new
+image, are adapted from guim31/gladys-geofency (Apache-2.0,
+https://github.com/guim31/gladys-geofency).
+
+Third-party runtime dependency
+------------------------------
+None besides @gladysassistant/integration-sdk (Apache-2.0).
